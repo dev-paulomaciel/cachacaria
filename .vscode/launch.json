@@ -6,7 +6,7 @@
       "name": "Web - Sabor do Una (http://localhost:8080)",
       "request": "launch",
       "mainClass": "cachacaria.MainWeb",
-      "args": ["--exemplo"],
+      "args": [],
       "cwd": "${workspaceFolder}",
       "console": "integratedTerminal"
     },

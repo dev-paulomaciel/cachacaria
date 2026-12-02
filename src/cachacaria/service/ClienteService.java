@@ -78,7 +78,14 @@ public class ClienteService {
             tel = Validador.formatarTelefone(tel);
         }
         c.setTelefone(tel);
-        if (c.getEmail() != null && !c.getEmail().trim().isEmpty() && !c.getEmail().contains("@"))
-            throw new RegraNegocioException("E-mail inválido.");
+        String email = c.getEmail() == null ? "" : c.getEmail().trim();
+        if (!email.isEmpty()) {
+            if (!email.contains("@")) throw new RegraNegocioException("E-mail inválido.");
+            for (Cliente outro : repo.listar()) {
+                if (outro.getId() != c.getId() && outro.getEmail() != null && outro.getEmail().trim().equalsIgnoreCase(email))
+                    throw new RegraNegocioException("Já existe um cliente cadastrado com este e-mail.");
+            }
+        }
+        c.setEmail(email);
     }
 }

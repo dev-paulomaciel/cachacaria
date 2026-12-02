@@ -22,6 +22,17 @@ public class TesteConsole {
         return l;
     }
 
+    private static Cliente copia(Cliente o, String email) {
+        Cliente c = new Cliente();
+        c.setId(o.getId());
+        c.setNome(o.getNome());
+        c.setCpf(o.getCpf());
+        c.setTelefone(o.getTelefone());
+        c.setEmail(email);
+        c.setDataNascimento(o.getDataNascimento());
+        return c;
+    }
+
     public static void main(String[] args) throws Exception {
         Sistema s = new Sistema();
         System.out.println("== Dados de exemplo ==");
@@ -84,6 +95,31 @@ public class TesteConsole {
         dup.setNome("Duplicado"); dup.setCpf("52998224725"); dup.setDataNascimento(java.time.LocalDate.of(1990, 1, 1));
         try { s.clientes().inserir(dup); verifica(false, "CPF duplicado"); }
         catch (RegraNegocioException e) { verifica(true, "CPF duplicado recusado"); }
+        Cliente gustavo1 = new Cliente();
+        gustavo1.setNome("Gustavo da Silva 123"); gustavo1.setCpf("123.111.111-01"); gustavo1.setEmail("gustavo@exemplo.com");
+        gustavo1.setDataNascimento(java.time.LocalDate.of(1990, 1, 1));
+        s.clientes().inserir(gustavo1);
+        Cliente gustavo2 = new Cliente();
+        gustavo2.setNome("Gustavo da Silva 456"); gustavo2.setCpf("456.222.222-02"); gustavo2.setEmail("GUSTAVO@exemplo.com ");
+        gustavo2.setDataNascimento(java.time.LocalDate.of(1991, 2, 2));
+        try { s.clientes().inserir(gustavo2); verifica(false, "e-mail duplicado"); }
+        catch (RegraNegocioException e) { verifica(true, "e-mail repetido recusado (ignora maiúsculas e espaços): " + e.getMessage()); }
+        gustavo2.setEmail("gustavo2@exemplo.com");
+        s.clientes().inserir(gustavo2);
+        verifica(gustavo2.getId() > 0, "outro e-mail é aceito");
+        try { s.clientes().modificar(copia(gustavo2, "gustavo@exemplo.com")); verifica(false, "e-mail duplicado na edição"); }
+        catch (RegraNegocioException e) { verifica(true, "e-mail repetido recusado também na edição"); }
+        Cliente editado = copia(gustavo1, "gustavo@exemplo.com");
+        editado.setNome("Gustavo da Silva 123 Editado");
+        s.clientes().modificar(editado);
+        verifica(true, "cliente pode ser editado mantendo o próprio e-mail");
+        Cliente semEmail1 = new Cliente();
+        semEmail1.setNome("Sem email 1"); semEmail1.setCpf("777.000.000-01"); semEmail1.setDataNascimento(java.time.LocalDate.of(1990, 1, 1));
+        Cliente semEmail2 = new Cliente();
+        semEmail2.setNome("Sem email 2"); semEmail2.setCpf("777.000.000-02"); semEmail2.setDataNascimento(java.time.LocalDate.of(1990, 1, 1));
+        s.clientes().inserir(semEmail1);
+        s.clientes().inserir(semEmail2);
+        verifica(semEmail2.getId() > 0, "vários clientes podem ficar sem e-mail");
         Cachaca leve = new Cachaca();
         leve.setNome("Cachaça leve"); leve.setVolumeMl(700); leve.setTeorAlcoolico(20); leve.setPrecoVenda(10);
         s.produtos().inserir(leve);
