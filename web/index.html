@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sistema de Gestão Sabor do Una</title>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f0e6;--card:#fff;--wood:#2b1709;--gold:#d9a02b;--gold2:#a8710f;--ink:#241a11;--mut:#6b5d4d;--line:#e6dcc8;--ok:#14803c;--red:#c0392b}
+@media(prefers-color-scheme:dark){:root{--bg:#17100a;--card:#241a11;--ink:#f1e5cc;--mut:#b9a584;--line:#3d2c1c;--ok:#4cc27d;--gold2:#e0ac3a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Nunito Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;margin:0}button,input,select{font:inherit;color:inherit}
+header{background:var(--wood);color:#f6e6c4;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:5}
+.hw{max-width:1180px;margin:auto;padding:10px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{width:54px;height:54px;border-radius:50%;border:2px solid #f0d58a}.hw h1{font-size:24px;color:#f0d58a;line-height:1.1}.hw small{opacity:.8}
+nav{margin-left:auto;display:flex;gap:6px}nav button{background:none;border:0;color:#ead9b4;padding:10px 14px;border-radius:6px;cursor:pointer;font-weight:700}
+nav button.on{background:var(--gold);color:var(--wood)}nav button:hover:not(.on){background:#ffffff14}
+main{max-width:1180px;margin:auto;padding:22px 20px}.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:18px}
+.k{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:14px 16px}.k span{color:var(--mut);font-size:13px}.k b{display:block;font:800 26px Alegreya,serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}.pc img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#eadcbc;display:block}
+.pb{padding:12px 14px}.pb h3{font:700 15px "Nunito Sans"}.pb small{color:var(--mut);display:block}.pp{font-size:22px;font-weight:800}
+.tag{display:inline-block;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:800;background:#14803c22;color:var(--ok)}.tag.low{background:#c0392b22;color:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}select,input{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:9px 10px}
+.btn{background:var(--gold);color:var(--wood);border:0;border-radius:6px;padding:10px 20px;font-weight:800;cursor:pointer}.btn:hover{background:#e8b03e}.btn.o{background:none;border:1.5px solid var(--gold2);color:var(--gold2)}
+table{width:100%;border-collapse:collapse}td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}.tot{font:800 24px Alegreya,serif;text-align:right;margin:12px 0}
+.al{border-left:4px solid var(--red);background:#c0392b14;padding:8px 12px;margin:6px 0;border-radius:4px}.vz{color:var(--mut)}
+dialog{border:0;border-radius:12px;background:var(--card);color:var(--ink);max-width:min(680px,94vw)}dialog::backdrop{background:#000a}pre{font-size:12px;overflow:auto;margin:0 0 12px}
+.fld{display:grid;gap:4px;margin:8px 0;font-weight:700;font-size:13px}.fld input,.fld select{font-weight:400;font-size:15px;width:100%}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}[hidden]{display:none!important}.err{color:var(--red);font-size:13px;min-height:20px;margin:4px 0}.ph{aspect-ratio:4/5;display:grid;place-items:center;background:linear-gradient(#fbf6ea,#eadcbc);font:800 54px Alegreya,serif;color:var(--gold2)}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}#fm{width:min(560px,94vw);max-height:92vh;overflow:auto}
+.sm{padding:6px 12px;font-size:13px}.del{border-color:var(--red)!important;color:var(--red)!important}th{font-size:13px;color:var(--mut)}
+.cs{font-size:12px;font-weight:700;min-height:16px}
+#prev{max-width:150px;max-height:150px;border-radius:8px;margin:2px 0 8px;object-fit:cover;border:1px solid var(--line)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1a0e05;color:#f6e6c4;border-left:4px solid var(--gold);padding:12px 20px;border-radius:6px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:92%}#toast.on{opacity:1}
+</style></head><body>
+<header><div class="hw"><img class="logo" src="img/logo.jpg" alt="Sabor do Una"><div><h1>Sistema de Gestão Sabor do Una</h1><small>Caninha Sabor do Una · cachaça artesanal</small></div>
+<nav><button data-v="painel" class="on">Painel</button><button data-v="produtos">Produtos</button><button data-v="clientes">Clientes</button><button data-v="venda">Nova venda</button></nav></div></header>
+<main id="app"></main><dialog id="dlg"><pre id="fat"></pre><button class="btn" onclick="dlg.close()">Fechar</button></dialog><dialog id="fm"><h3 id="ft" style="margin-bottom:6px"></h3><form id="ff"><div id="fc"></div><p class="err" id="fe"></p><div class="row" style="justify-content:flex-end;margin:0"><button type="button" class="btn o" onclick="fm.close()">Cancelar</button><button class="btn">Salvar</button></div></form></dialog><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),R=n=>'R$ '+Number(n).toFixed(2).replace('.',','),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hoje=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),br=d=>d?d.split('-').reverse().join('/'):'';
+const dg=s=>String(s||'').replace(/\D/g,'');
+const fCpf=s=>{const d=dg(s).slice(0,11);let r=d.slice(0,3);if(d.length>3)r+='.'+d.slice(3,6);if(d.length>6)r+='.'+d.slice(6,9);if(d.length>9)r+='-'+d.slice(9);return r};
+const fTel=s=>{const d=dg(s).slice(0,11);if(!d)return'';let r='('+d.slice(0,2);if(d.length>2)r+=') '+d.slice(2,3);if(d.length>3)r+=' '+d.slice(3,7);if(d.length>7)r+='-'+d.slice(7);return r};
+let imgData='';
+const CL=[['PRATA','Prata (branca)'],['OURO','Ouro (amarelada)'],['ENVELHECIDA','Envelhecida'],['PREMIUM','Premium'],['EXTRA_PREMIUM','Extra premium']];
+let P=[],C=[],cart=[],sel='',ps='',fpg='PIX',dv=hoje();
+const api=(u,o)=>fetch(u,o).then(async r=>{const j=await r.json();if(!r.ok)throw new Error(j.erro||'Erro');return j});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),4000)}
+const V={
+async painel(m){const r=await api('/api/resumo'+(m?'?mes='+m:''));app.innerHTML=`<div class="top"><h2>Painel do mês</h2><input type="month" id="mp" value="${r.mes}" onchange="V.painel(this.value)"></div><div class="cards">
+<div class="k"><span>Vendas no mês</span><b>${r.vendas}</b></div><div class="k"><span>Faturamento</span><b>${R(r.total)}</b></div><div class="k"><span>Lucro bruto</span><b>${R(r.lucro)}</b></div>
+<div class="k"><span>Dia com mais vendas</span><b style="font-size:17px">${esc(r.diaMaisVendas)}</b></div><div class="k"><span>Mais vendido</span><b style="font-size:17px">${esc(r.maisVendido)}</b></div>
+<div class="k"><span>Menos vendido</span><b style="font-size:17px">${esc(r.menosVendido)}</b></div><div class="k"><span>Melhor cliente</span><b style="font-size:17px">${esc(r.melhorCliente)}</b></div></div>
+<div class="box"><h3 style="margin-bottom:8px">Alertas de estoque mínimo</h3>${r.alertas.map(a=>`<div class="al">${esc(a)}</div>`).join('')||'<span class="vz">Nenhum alerta. Estoques em dia.</span>'}</div>`},
+async produtos(){P=await api('/api/produtos');app.innerHTML=`<div class="top"><h2>Produtos</h2><button class="btn" onclick="novoProduto()">+ Adicionar produto</button></div><div class="grid">${P.map(p=>`<article class="pc">${p.imagem?`<img src="${p.imagem}" alt="${esc(p.nome)}">`:`<div class="ph">${esc(p.nome.charAt(0))}</div>`}
+<div class="pb"><h3>${esc(p.nome)}</h3><small>${esc(p.categoria)} · ${esc(p.detalhes)}</small><div class="pp">${R(p.preco)}</div><span class="tag ${p.baixo?'low':''}">${p.baixo?'Estoque baixo: ':'Em estoque: '}${p.estoque} un.</span>
+<div class="row" style="margin:10px 0 0"><button class="btn o sm" onclick="novoProduto(P.find(x=>x.id==${p.id}))">Editar</button><button class="btn o sm del" onclick="excluir('produto',${p.id})">Excluir</button></div></div></article>`).join('')}</div>`},
+async clientes(){C=await api('/api/clientes');app.innerHTML=`<div class="top"><h2>Clientes</h2><button class="btn" onclick="novoCliente(null,'cli')">+ Novo cliente</button></div><div class="box"><table><tr><th>Nome</th><th>CPF</th><th>Telefone</th><th>E-mail</th><th>Nascimento</th><th></th></tr>
+${C.map(c=>`<tr><td>${esc(c.nome)}${c.maior?'':' <span class="tag low">menor</span>'}</td><td>${esc(c.cpf)}</td><td>${fTel(c.telefone)}</td><td>${esc(c.email)}</td><td>${br(c.nascimento)}</td>
+<td style="white-space:nowrap"><button class="btn o sm" onclick="novoCliente(C.find(x=>x.id==${c.id}),'cli')">Editar</button> <button class="btn o sm del" onclick="excluir('cliente',${c.id})">Excluir</button></td></tr>`).join('')}</table></div>`},
+async venda(novo){[P,C]=await Promise.all([api('/api/produtos'),api('/api/clientes')]);cart=cart.map(i=>({p:P.find(x=>x.id==i.p.id),q:i.q})).filter(i=>i.p);draw(novo)}};
+function draw(novo){if($('#cl'))sel=$('#cl').value;if($('#pr'))ps=$('#pr').value;if($('#fp'))fpg=$('#fp').value;if($('#dv'))dv=$('#dv').value;if(novo)sel=novo;
+const t=cart.reduce((a,i)=>a+i.p.preco*i.q,0),FP=[['PIX','Pix'],['DINHEIRO','Dinheiro'],['DEBITO','Cartão de débito'],['CREDITO','Cartão de crédito']];
+app.innerHTML=`<h2 style="margin-bottom:12px">Nova venda</h2><div class="box">
+<div class="row"><label>Cliente <select id="cl">${C.map(c=>`<option value="${c.id}" ${c.id==sel?'selected':''}>${esc(c.nome)}${c.maior?'':' (menor)'}</option>`).join('')}</select></label><button class="btn o" onclick="novoCliente(null,'venda')">+ Novo cliente</button>
+<label style="margin-left:auto">Data da venda <input type="date" id="dv" value="${dv}" max="${hoje()}"></label></div>
+<div class="row"><select id="pr">${P.map(p=>`<option value="${p.id}" ${p.id==ps?'selected':''}>${esc(p.nome)} — estoque ${p.estoque} — ${R(p.preco)}</option>`).join('')}</select><input id="qt" type="number" min="1" value="1" style="width:80px"><button class="btn o" onclick="add()">Adicionar</button></div>
+<table>${cart.map((i,k)=>`<tr><td>${esc(i.p.nome)}</td><td>${i.q} x ${R(i.p.preco)}</td><td>${R(i.p.preco*i.q)}</td><td><a href="#" onclick="cart.splice(${k},1);draw();return false" style="color:var(--red)">remover</a></td></tr>`).join('')||'<tr><td class="vz">Carrinho vazio.</td></tr>'}</table>
+<div class="tot">Total: ${R(t)}</div><div class="row" style="justify-content:flex-end"><select id="fp">${FP.map(f=>`<option value="${f[0]}" ${f[0]==fpg?'selected':''}>${f[1]}</option>`).join('')}</select><button class="btn" onclick="fin()">Finalizar e emitir fatura</button></div></div>`}
+function abrir(t,corpo,url,ok){imgData='';$('#fc').oninput=e=>{const m=e.target.dataset.m;if(m)e.target.value=(m=='cpf'?fCpf:fTel)(e.target.value)};$('#ft').textContent=t;$('#fc').innerHTML=corpo;$('#fe').textContent='';const f=$('#ff');
+f.onsubmit=async e=>{e.preventDefault();try{const d=new FormData(f);d.delete('foto');const b=new URLSearchParams(d);if(imgData)b.set('imagem',imgData);const r=await api(url,{method:'POST',body:b});fm.close();await ok(r)}catch(x){$('#fe').textContent=x.message}};fm.showModal()}
+function tg(v){document.querySelectorAll('#fc [data-g]').forEach(e=>e.hidden=!e.dataset.g.split(' ').includes(v))}
+function novoProduto(p){const e=!!p,v=(k,d='')=>e&&p[k]!=null?esc(p[k]):d,n=k=>e&&p[k]!=null?esc(String(p[k]).replace('.',',')):'',tp=e?p.tipo:'cachaca';
+abrir(e?'Editar produto':'Adicionar produto',`${e?`<input type="hidden" name="id" value="${p.id}">`:''}
+<label class="fld">Tipo de produto<select name="tipo" ${e?'disabled':''} onchange="tg(this.value)">${[['cachaca','Cachaça'],['licor','Cachaça saborizada / licor'],['acessorio','Acessório (copo, kit...)']].map(o=>`<option value="${o[0]}" ${o[0]==tp?'selected':''}>${o[1]}</option>`).join('')}</select></label>
+<label class="fld">Nome<input name="nome" value="${v('nome')}" placeholder="Ex.: Cachaça de Banana Sabor do Una"></label>
+<label class="fld">Foto do produto (JPG ou PNG)<input type="file" name="foto" accept="image/png,image/jpeg" onchange="lerFoto(this)"></label><img id="prev" alt="Pré-visualização" ${e&&p.imagem?`src="${esc(p.imagem)}"`:'hidden'}>
+<div class="two"><label class="fld">Preço de custo (R$)<input name="custo" inputmode="decimal" value="${n('custo')}" placeholder="0,00"></label><label class="fld">Preço de venda (R$)<input name="preco" inputmode="decimal" value="${n('preco')}" placeholder="0,00"></label></div>
+<div class="two"><label class="fld">Estoque ${e?'atual':'inicial'}<input name="estoque" inputmode="numeric" value="${v('estoque','0')}"></label><label class="fld">Estoque mínimo<input name="minimo" inputmode="numeric" value="${v('minimo','5')}"></label></div>
+<div class="two" data-g="cachaca licor"><label class="fld">Volume (ml)<input name="volume" inputmode="numeric" value="${v('volume','965')}"></label><label class="fld">Teor alcoólico (%)<input name="teor" inputmode="decimal" value="${n('teor')||'38'}"></label></div>
+<label class="fld" data-g="cachaca">Classificação<select name="classificacao">${CL.map(o=>`<option value="${o[0]}" ${e&&o[0]==p.classificacao?'selected':''}>${o[1]}</option>`).join('')}</select></label>
+<div class="two" data-g="cachaca"><label class="fld">Madeira do barril<input name="madeira" value="${v('madeira')}"></label><label class="fld">Anos de envelhecimento<input name="anos" inputmode="numeric" value="${v('anos','0')}"></label></div>
+<label class="fld" data-g="cachaca">Lote<input name="lote" value="${v('lote')}"></label><label class="fld" data-g="licor">Sabor<input name="sabor" value="${v('sabor')}" placeholder="Ex.: Banana"></label>
+<div class="two" data-g="acessorio"><label class="fld">Tipo<input name="tipoAcessorio" value="${v('tipoAcessorio')}" placeholder="Copo, kit..."></label><label class="fld">Material<input name="material" value="${v('material')}"></label></div>`,
+'/api/novo-produto',()=>{toast(e?'Produto atualizado':'Produto cadastrado com sucesso');return V.produtos()});tg(tp)}
+function lerFoto(inp){const f=inp.files[0];imgData='';if(!f)return;const im=new Image();
+im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);imgData=c.toDataURL('image/jpeg',.85);
+$('#prev').src=imgData;$('#prev').hidden=false;URL.revokeObjectURL(im.src)};
+im.onerror=()=>{$('#fe').textContent='Não foi possível ler essa imagem. Escolha um arquivo JPG ou PNG.'};im.src=URL.createObjectURL(f)}
+function novoCliente(c,aba){const e=!!c,v=k=>e?esc(c[k]):'';
+abrir(e?'Editar cliente':'Cadastrar cliente',`${e?`<input type="hidden" name="id" value="${c.id}">`:''}<label class="fld">Nome completo<input name="nome" autocomplete="off" value="${v('nome')}"></label>
+<div class="two"><label class="fld">CPF<input name="cpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14" data-m="cpf" value="${e?fCpf(c.cpf):''}"></label><label class="fld">Data de nascimento<input name="nascimento" type="date" value="${v('nascimento')}"></label></div>
+<div class="two"><label class="fld">Telefone<input name="telefone" inputmode="numeric" placeholder="(99) 9 1234-5678" maxlength="16" data-m="tel" value="${e?fTel(c.telefone):''}"></label><label class="fld">E-mail<input name="email" type="email" value="${v('email')}"></label></div>`,
+'/api/novo-cliente',r=>{toast((e?'Cliente atualizado: ':'Cliente cadastrado: ')+r.nome);return aba=='cli'?V.clientes():V.venda(r.id)})}
+async function excluir(tipo,id){const o=(tipo=='produto'?P:C).find(x=>x.id==id)||{};if(!confirm('Excluir '+tipo+' "'+o.nome+'"?'))return;
+try{await api('/api/excluir-'+tipo,{method:'POST',body:new URLSearchParams({id})});toast(tipo=='produto'?'Produto excluído':'Cliente excluído');tipo=='produto'?V.produtos():V.clientes()}catch(x){toast(x.message)}}
+function add(){const p=P.find(x=>x.id==$('#pr').value),q=+$('#qt').value;if(!p||q<1)return;const e=cart.find(i=>i.p.id==p.id);e?e.q+=q:cart.push({p,q});draw()}
+async function fin(){try{const b=new URLSearchParams({cliente:$('#cl').value,forma:$('#fp').value,data:$('#dv').value,itens:cart.map(i=>i.p.id+':'+i.q).join(',')});
+const r=await api('/api/venda',{method:'POST',body:b});cart=[];$('#fat').textContent=r.fatura;$('#dlg').showModal();r.alertas.forEach(a=>toast(a));V.venda()}catch(e){toast(e.message)}}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x==b));V[b.dataset.v]().catch(e=>toast(e.message))});
+V.painel().catch(e=>toast(e.message));
+</script></body></html>

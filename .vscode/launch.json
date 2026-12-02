@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Web - Sabor do Una (http://localhost:8080)",
+      "request": "launch",
+      "mainClass": "cachacaria.MainWeb",
+      "args": ["--exemplo"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "type": "java",
+      "name": "Desktop - Swing",
+      "request": "launch",
+      "mainClass": "cachacaria.Main",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}
